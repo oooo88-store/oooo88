@@ -27,15 +27,15 @@
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 28px 16px;
+      padding: 24px 16px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background:
-        radial-gradient(600px 430px at 50% 0%, rgba(128, 93, 43, 0.18), transparent 70%),
-        linear-gradient(180deg, #111215 0%, #08090c 68%, #050608 100%);
+        radial-gradient(560px 360px at 50% 0%, rgba(128, 93, 43, 0.12), transparent 72%),
+        linear-gradient(180deg, #101114 0%, #090a0d 68%, #06070a 100%);
     }
 
     a {
@@ -43,7 +43,7 @@
     }
 
     .page {
-      width: min(100%, 500px);
+      width: min(100%, 460px);
     }
 
     .topbar {
@@ -51,25 +51,25 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 0 2px 16px;
+      padding: 0 2px 13px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.09);
     }
 
     .brand {
       color: var(--gold-light);
-      font-size: 17px;
-      font-weight: 750;
+      font-size: 14px;
+      font-weight: 600;
       text-decoration: none;
     }
 
     .home-link {
-      min-width: 40px;
-      min-height: 40px;
+      min-width: 38px;
+      min-height: 38px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
+      border-radius: 11px;
       background: rgba(255, 255, 255, 0.04);
       text-decoration: none;
     }
@@ -81,71 +81,52 @@
 
     .hero {
       position: relative;
-      min-height: 236px;
-      margin: 20px 0 18px;
+      min-height: 202px;
+      margin: 18px 0 15px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 18px;
       background:
-        radial-gradient(ellipse at 50% 65%, rgba(201, 157, 83, 0.24), transparent 48%),
-        linear-gradient(145deg, #28231b, #121316 72%);
-      box-shadow: inset 0 1px rgba(255, 247, 226, 0.07), 0 18px 44px rgba(0, 0, 0, 0.32);
+        radial-gradient(ellipse at 50% 66%, rgba(201, 157, 83, 0.16), transparent 48%),
+        linear-gradient(145deg, #211e19, #121316 72%);
+      box-shadow: inset 0 1px rgba(255, 247, 226, 0.05), 0 12px 30px rgba(0, 0, 0, 0.24);
       text-align: center;
     }
 
-    .hero::before,
-    .hero::after {
-      position: absolute;
-      content: "";
-      width: 220px;
-      height: 220px;
-      border: 1px solid rgba(227, 194, 131, 0.12);
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .hero::before {
-      transform: scale(1.35);
-    }
-
-    .hero::after {
-      transform: scale(1.75);
-    }
-
-    .hero-icon {
-      z-index: 1;
-      width: 88px;
-      height: 88px;
-      margin-bottom: 8px;
-      color: var(--gold-light);
-      filter: drop-shadow(0 8px 16px rgba(214, 166, 82, 0.28));
+    .hero-art {
+      display: block;
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      object-position: center;
     }
 
     .eyebrow {
-      z-index: 1;
-      margin-bottom: 6px;
+      margin: 0 0 5px;
       color: var(--gold);
-      font-size: 13px;
-      font-weight: 650;
+      font-size: 11px;
+      font-weight: 550;
+      text-align: center;
     }
 
-    h1 {
-      z-index: 1;
-      font-size: clamp(24px, 7vw, 32px);
-      line-height: 1.25;
+    .page-title {
+      margin: 0 0 7px;
       color: #f4e3bf;
+      font-size: clamp(20px, 5.4vw, 25px);
+      line-height: 1.25;
+      font-weight: 600;
+      text-align: center;
     }
 
     .intro {
-      margin: 12px auto 16px;
+      margin: 0 auto 13px;
       max-width: 390px;
       color: #d2d0cb;
-      font-size: 14px;
-      line-height: 1.8;
+      font-size: 13px;
+      line-height: 1.75;
       text-align: center;
     }
 
@@ -153,46 +134,46 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       width: fit-content;
       max-width: 100%;
-      margin: 0 auto 18px;
-      padding: 9px 14px;
-      color: #ead9b6;
-      background: rgba(139, 103, 47, 0.16);
-      border: 1px solid rgba(222, 188, 126, 0.28);
+      margin: 0 auto 15px;
+      padding: 8px 12px;
+      color: #dfd1b3;
+      background: rgba(139, 103, 47, 0.1);
+      border: 1px solid rgba(222, 188, 126, 0.2);
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       text-align: center;
     }
 
     .status svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex: 0 0 auto;
     }
 
     .prizes {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .prize {
-      min-height: 90px;
+      min-height: 80px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 13px;
-      background: linear-gradient(145deg, rgba(38, 38, 40, 0.96), rgba(20, 21, 24, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 14px;
+      gap: 9px;
+      padding: 11px;
+      background: linear-gradient(145deg, rgba(34, 35, 38, 0.92), rgba(20, 21, 24, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
     }
 
     .prize svg {
-      width: 25px;
-      height: 25px;
+      width: 22px;
+      height: 22px;
       flex: 0 0 auto;
       color: var(--gold);
     }
@@ -205,38 +186,39 @@
     .prize strong {
       margin-bottom: 4px;
       color: var(--gold-light);
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 550;
     }
 
     .prize span {
       color: #c8c6c1;
-      font-size: 11px;
+      font-size: 10.5px;
       line-height: 1.5;
     }
 
     .entry-card {
-      padding: 16px;
+      padding: 14px;
       background: var(--panel);
-      border: 1px solid rgba(226, 201, 156, 0.24);
-      border-radius: 16px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(226, 201, 156, 0.18);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
     }
 
     .entry-label {
       display: block;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       color: #dfd7c7;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .purchase-button {
       width: 100%;
-      min-height: 48px;
-      margin-bottom: 14px;
+      min-height: 44px;
+      margin-bottom: 12px;
       color: #332514;
       font: inherit;
-      font-size: 14px;
-      font-weight: 750;
+      font-size: 13px;
+      font-weight: 600;
       background: linear-gradient(100deg, #c9a05b, #f1d89e 50%, #c39a55);
       border: 1px solid #e8cd91;
       border-radius: 11px;
@@ -246,11 +228,11 @@
 
     .code-input {
       width: 100%;
-      min-height: 48px;
+      min-height: 44px;
       padding: 0 14px;
       color: #dedbd4;
       font: inherit;
-      font-size: 13px;
+      font-size: 12px;
       background: #202124;
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 11px;
@@ -262,12 +244,12 @@
 
     .entry-button {
       width: 100%;
-      min-height: 48px;
+      min-height: 44px;
       margin-top: 10px;
       color: #332514;
       font: inherit;
-      font-size: 14px;
-      font-weight: 750;
+      font-size: 13px;
+      font-weight: 600;
       background: linear-gradient(100deg, #c9a05b, #f1d89e 50%, #c39a55);
       border: 1px solid #e8cd91;
       border-radius: 11px;
@@ -276,33 +258,33 @@
     }
 
     .entry-note {
-      margin-top: 12px;
+      margin-top: 10px;
       color: #aaa59a;
-      font-size: 11px;
+      font-size: 10.5px;
       line-height: 1.7;
       text-align: center;
     }
 
     .notice {
-      margin-top: 14px;
-      padding: 12px 13px;
-      color: #ead9b6;
-      background: rgba(114, 75, 35, 0.14);
-      border: 1px solid rgba(222, 188, 126, 0.24);
-      border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.8;
+      margin-top: 12px;
+      padding: 10px 12px;
+      color: #d8c8a7;
+      background: rgba(114, 75, 35, 0.1);
+      border: 1px solid rgba(222, 188, 126, 0.18);
+      border-radius: 11px;
+      font-size: 11px;
+      line-height: 1.75;
     }
 
     .footer {
       display: flex;
       justify-content: center;
       gap: 12px;
-      margin-top: 20px;
-      padding-top: 15px;
+      margin-top: 18px;
+      padding-top: 13px;
       border-top: 1px solid rgba(255, 255, 255, 0.09);
       color: #96938c;
-      font-size: 11px;
+      font-size: 10px;
     }
 
     .footer a {
@@ -355,21 +337,12 @@
       </a>
     </header>
 
-    <section class="hero" aria-labelledby="pageTitle">
-      <svg class="hero-icon" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M25 29h46v31a23 23 0 0 1-46 0V29Z"></path>
-        <path d="M25 36H15v9a17 17 0 0 0 17 17"></path>
-        <path d="M71 36h10v9a17 17 0 0 1-17 17"></path>
-        <path d="M48 83v-9"></path>
-        <path d="M34 84h28"></path>
-        <path d="M38 43h20"></path>
-        <path d="M48 36v20"></path>
-        <path d="m48 28 3-7 3 7"></path>
-      </svg>
-      <p class="eyebrow">صفحة مستقلة • تفاصيل قريبًا</p>
-      <h1 id="pageTitle">السحب الكبير من oooo88</h1>
+    <section class="hero" aria-label="رسم توضيحي للسحب والجوائز">
+      <img class="hero-art" src="draw-prizes.webp" alt="أسطوانة سحب ذهبية وجوائز تقنية وهدايا" />
     </section>
 
+    <p class="eyebrow">صفحة مستقلة • تفاصيل قريبًا</p>
+    <h1 class="page-title" id="pageTitle">سحب oooo88 الكبرى</h1>
     <p class="intro">
       نعمل على إعداد تجربة سحب مميزة. سيُعلن عن الجوائز وموعد السحب وطريقة المشاركة بعد اعتماد التفاصيل والشروط الرسمية.
     </p>
@@ -379,7 +352,7 @@
         <circle cx="12" cy="12" r="9"></circle>
         <path d="M12 7v5l3 2"></path>
       </svg>
-      <span>لم يبدأ التسجيل — موعد السحب سيُعلن لاحقًا</span>
+      <span>موعد السحب: سيُعلن لاحقًا</span>
     </div>
 
     <section class="prizes" aria-label="معلومات الجوائز">
@@ -405,8 +378,8 @@
           <path d="M12 8h3.5A2.5 2.5 0 1 0 13 5.5V8Z"></path>
         </svg>
         <div>
-          <strong>جوائز أخرى</strong>
-          <span>سيتم الإعلان عنها لاحقًا</span>
+          <strong>جوائز تقنية</strong>
+          <span>وهدايا حصرية</span>
         </div>
       </article>
     </section>
@@ -415,7 +388,7 @@
       <button class="purchase-button" type="button" disabled aria-disabled="true">شراء كود الدخول — قريبًا</button>
       <label class="entry-label" id="entryTitle" for="entryCode">أدخل رقم بطاقة السحب أو الكود</label>
       <input class="code-input" id="entryCode" type="text" placeholder="التسجيل غير متاح حاليًا" disabled />
-      <button class="entry-button" type="button" disabled aria-disabled="true">التسجيل غير متاح الآن</button>
+      <button class="entry-button" type="button" disabled aria-disabled="true">دخول السحب — قريبًا</button>
       <p class="entry-note">لن تُقبل أكواد أو مدفوعات في الوقت الحالي.</p>
       <p class="notice">
         هذه صفحة تعريفية فقط. لم يبدأ السحب أو التسجيل؛ لن يُفعّل الاشتراك إلا بعد استكمال التصاريح اللازمة ونشر الشروط والأحكام المعتمدة.
