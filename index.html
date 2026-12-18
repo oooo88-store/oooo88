@@ -224,6 +224,35 @@
       display: block;
     }
 
+    .login-benefits {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 2px;
+    }
+
+    .login-benefit {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px;
+      color: #cfd4df;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 10.5px;
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    .login-benefit svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 auto;
+      color: #e8cc91;
+    }
+
     .google-login-btn {
       width: 100%;
       min-height: 44px;
@@ -549,6 +578,22 @@
         </div>
         <p class="login-message" id="loginMessage" role="status" aria-live="polite">سجّل الدخول باستخدام حساب Google للمتابعة.</p>
         <div class="login-form">
+          <div class="login-benefits" aria-label="مزايا تسجيل الدخول">
+            <div class="login-benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span>حسابك محمي وآمن</span>
+            </div>
+            <div class="login-benefit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21a8 8 0 0 1 16 0"></path>
+              </svg>
+              <span>حفظ مشاركاتك ونتيجتك</span>
+            </div>
+          </div>
           <button class="google-login-btn" id="googleLoginBtn" type="button">
             <svg class="google-mark" viewBox="0 0 18 18" aria-hidden="true">
               <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>
@@ -578,13 +623,13 @@
         <span>المتجر قريبًا</span>
       </span>
 
-      <a class="btn btn-draw" href="raffle.html">
+      <button class="btn btn-draw" id="drawButton" type="button" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 7.5A2.5 2.5 0 0 0 6.5 10 2.5 2.5 0 0 0 4 12.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5a2.5 2.5 0 0 0-2.5-2.5A2.5 2.5 0 0 0 20 7.5V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"></path>
           <path d="M13 5v2"></path><path d="M13 11v2"></path><path d="M13 17v2"></path>
         </svg>
         <span>السحب الكبير والجوائز</span>
-      </a>
+      </button>
 
       <a
         class="btn btn-secondary"
@@ -646,6 +691,22 @@
     <footer class="footer">© 2026 • oooo88 • جميع الحقوق محفوظة</footer>
   </main>
 
+  <script>
+    const drawButtonFallback = document.getElementById("drawButton");
+    const loginModalFallback = document.getElementById("loginModal");
+    const loginMessageFallback = document.getElementById("loginMessage");
+
+    drawButtonFallback.addEventListener("click", () => {
+      loginMessageFallback.textContent = "سجّل الدخول أولًا باستخدام Google للدخول إلى صفحة السحب والجوائز.";
+      if (!loginModalFallback.open) loginModalFallback.showModal();
+    });
+
+    if (new URLSearchParams(window.location.search).get("redirect") === "raffle.html") {
+      loginMessageFallback.textContent = "سجّل الدخول أولًا باستخدام Google للدخول إلى صفحة السحب والجوائز.";
+      if (!loginModalFallback.open) loginModalFallback.showModal();
+    }
+  </script>
+
   <script type="module">
     import {
       auth,
@@ -672,7 +733,15 @@
     const loginClose = document.getElementById("loginClose");
     const loginMessage = document.getElementById("loginMessage");
     const googleLoginBtn = document.getElementById("googleLoginBtn");
+    const drawButton = document.getElementById("drawButton");
+    const redirectTarget = new URLSearchParams(window.location.search).get("redirect");
     let copyResetTimer;
+
+    function openRaffleLogin() {
+      loginMessage.textContent = "سجّل الدخول أولًا باستخدام Google للدخول إلى صفحة السحب والجوائز.";
+      loginModal.showModal();
+    }
+
     function showLoginError(error) {
       const messages = {
         "auth/account-exists-with-different-credential": "هذا البريد مرتبط بطريقة تسجيل دخول أخرى. جرّب الطريقة السابقة أو تواصل معنا.",
@@ -714,6 +783,14 @@
       loginModal.showModal();
     });
 
+    drawButton.addEventListener("click", () => {
+      if (auth.currentUser) {
+        window.location.assign(new URL("raffle.html", window.location.href));
+        return;
+      }
+      openRaffleLogin();
+    });
+
     logoutBtn.addEventListener("click", () => {
       signOut(auth).catch(showLoginError);
     });
@@ -750,8 +827,10 @@
       auth,
       (user) => {
         renderUser(user);
-        if (user && new URLSearchParams(window.location.search).get("redirect") === "raffle.html") {
+        if (user && redirectTarget === "raffle.html") {
           window.location.replace(new URL("raffle.html", window.location.href));
+        } else if (!user && redirectTarget === "raffle.html") {
+          openRaffleLogin();
         }
       },
       showLoginError,
