@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080a" />
   <title>oooo88 — المتجر الرسمي</title>
-  <meta name="description" content="الواجهة الرسمية لمتجر oooo88 • وجهتك المتكاملة للتسوق والتواصل" />
+  <meta name="description" content="المنصة الرسمية لمتجر oooo88 • وجهتك المتكاملة للتسوق والتواصل" />
   <style>
     :root {
-      --bg: #09090c;
-      --card: rgba(18, 18, 24, 0.82);
-      --border: rgba(255, 255, 255, 0.08);
+      color-scheme: dark;
+      --surface: rgba(20, 22, 28, 0.72);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text: #f5f5f7;
-      --muted: #a1a1ad;
-      --accent: #ffffff;
-      --accent-dark: #09090c;
-      --glow: rgba(120, 140, 255, 0.12);
+      --muted: #989aa6;
+      --glow: rgba(140, 165, 210, 0.12);
     }
 
     * {
@@ -24,14 +24,15 @@
     }
 
     body {
+      min-height: 100vh;
       min-height: 100dvh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background:
-        radial-gradient(1000px 600px at 50% -15%, var(--glow), transparent 70%),
-        radial-gradient(700px 500px at 85% 95%, rgba(255, 255, 255, 0.04), transparent 60%),
-        var(--bg);
+        radial-gradient(600px 420px at 50% 18%, var(--glow), transparent 70%),
+        linear-gradient(180deg, #0b0d12 0%, #060709 100%);
       color: var(--text);
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       padding: 24px 16px;
@@ -40,107 +41,69 @@
 
     .container {
       width: 100%;
-      max-width: 480px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 36px 24px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 500;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.03);
-      padding: 6px 14px;
+      color: #d1d5db;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 7px 16px;
       border-radius: 999px;
       margin-bottom: 24px;
+      backdrop-filter: blur(10px);
     }
 
     .dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 10px #34d399;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
     }
 
-    /* الشعار المعدني المستوحى من الصورة */
-    .logo-box {
-      margin-bottom: 22px;
-    }
-
-    .logo-emblem {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 12px;
-      background: linear-gradient(135deg, #e5e5ea 0%, #b8b8c0 40%, #8e8e93 60%, #d1d1d6 100%);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 2px 6px rgba(255, 255, 255, 0.6);
-      position: relative;
-    }
-
-    .logo-emblem::after {
-      content: "8S";
-      font-family: "Georgia", serif;
-      font-size: 26px;
-      font-weight: bold;
-      color: #1c1c1e;
-      letter-spacing: -2px;
-      text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.4);
-    }
-
-    .logo-text {
-      font-size: 38px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      background: linear-gradient(180deg, #ffffff 0%, #d2d2d7 50%, #8e8e93 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-      margin-bottom: 8px;
+    .logo-wrapper {
+      width: 100%;
+      margin: 0 auto 14px;
     }
 
     h1 {
-      display: none;
+      font-size: clamp(42px, 12vw, 58px);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      direction: ltr;
+      background: linear-gradient(180deg, #fff 0%, #d2d2d7 55%, #8e8e93 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.5));
     }
 
     .subtitle {
-      color: var(--muted);
-      font-size: 14px;
+      color: #c7cbd4;
+      font-size: 15px;
       line-height: 1.6;
-      margin-bottom: 28px;
+      max-width: 340px;
+      margin: 0 auto 28px;
+      font-weight: 400;
     }
 
     .actions {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
 
     .btn {
@@ -149,69 +112,128 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 20px;
+      min-height: 54px;
       border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 600;
       text-decoration: none;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: var(--accent-dark);
-      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+      background: linear-gradient(90deg, #dcdde1 0%, #fff 50%, #dcdde1 100%);
+      color: #0b0c10;
+      border: 1px solid #fff;
+      box-shadow: 0 8px 26px rgba(255, 255, 255, 0.14);
     }
 
-    .btn-primary:hover {
-      background: #e6e6ec;
-      transform: translateY(-1px);
+    .btn-upcoming {
+      opacity: 0.72;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-      border-color: var(--border);
+      color: #f3f4f6;
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
     }
 
     .btn-secondary:hover {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
-      transform: translateY(-1px);
     }
 
     .contact-card {
-      background: rgba(255, 255, 255, 0.02);
+      width: 100%;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+      text-align: right;
     }
 
-    .contact-card-title {
-      font-size: 12px;
+    .contact-label {
+      font-size: 13px;
       color: var(--muted);
-      margin-bottom: 10px;
-      text-align: right;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .email-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      direction: rtl;
     }
 
-    .email-address {
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e5e7eb;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 0 14px;
+      min-height: 44px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .copy-btn:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .copy-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .email-box {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      color: var(--text);
+      color: #f3f4f6;
       direction: ltr;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -219,136 +241,211 @@
       user-select: all;
     }
 
-    .copy-button {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-
-    .copy-button:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .features-grid {
+    .features-bar {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      margin-bottom: 24px;
     }
 
-    .feature-item {
-      background: rgba(255, 255, 255, 0.01);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 10px;
-      padding: 8px 4px;
-      font-size: 10px;
-      color: var(--muted);
+    .feature {
+      min-width: 0;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: #d1d5db;
+      line-height: 1.4;
     }
 
-    .feature-icon {
-      font-size: 14px;
+    .feature:not(:last-child) {
+      border-left: 1px solid var(--border);
+    }
+
+    .feature svg {
+      width: 16px;
+      height: 16px;
+      color: #e5e7eb;
+      flex-shrink: 0;
     }
 
     .footer {
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.3);
+      font-size: 12px;
+      color: #7c808c;
     }
 
-    @media (max-width: 400px) {
-      .container {
-        padding: 28px 16px;
+    @media (max-width: 380px) {
+      .feature {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        text-align: center;
       }
-      .logo-text {
-        font-size: 32px;
+
+      .feature svg {
+        width: 14px;
+        height: 14px;
       }
-      .features-grid {
-        grid-template-columns: 1fr;
+
+      .email-box {
+        font-size: 11.5px;
+        padding: 0 8px;
+      }
+
+      .copy-btn {
+        padding: 0 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <main class="container">
     <div class="badge">
-      <span class="dot"></span>
+      <span class="dot" aria-hidden="true"></span>
       <span>الواجهة الرسمية • oooo88</span>
     </div>
 
-    <div class="logo-box">
-      <div class="logo-emblem"></div>
-      <div class="logo-text">oooo88</div>
-      <p class="subtitle">المنصة الرسمية لمتجر oooo88 • وجهتك المتكاملة للتسوق والتواصل</p>
+    <div class="logo-wrapper">
+      <h1>oooo88</h1>
     </div>
 
+    <p class="subtitle">المنصة الرسمية لمتجر oooo88 • وجهتك المتكاملة للتسوق والتواصل</p>
+
     <div class="actions">
-      <a class="btn btn-primary" href="#store">
-        🛍️ دخول المتجر
-      </a>
+      <span class="btn btn-primary btn-upcoming" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <path d="M3 6h18"></path>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>المتجر قريبًا</span>
+      </span>
+
       <a
         class="btn btn-secondary"
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=oooo88.store@gmail.com&su=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20oooo88"
+        href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=oooo88.store@gmail.com&amp;su=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%20oooo88"
         target="_blank"
         rel="noopener noreferrer"
       >
-        ✉️ تواصل معنا عبر Gmail
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+        <span>تواصل معنا عبر Gmail</span>
       </a>
     </div>
 
-    <div class="contact-card">
-      <div class="contact-card-title">البريد الإلكتروني للتواصل:</div>
+    <section class="contact-card" aria-labelledby="contactLabel">
+      <h2 class="contact-label" id="contactLabel">البريد الإلكتروني للتواصل:</h2>
       <div class="email-row">
-        <span class="email-address" id="emailText">oooo88.store@gmail.com</span>
-        <button class="copy-button" type="button" id="copyBtn">نسخ البريد</button>
+        <div class="email-box" id="emailText">oooo88.store@gmail.com</div>
+        <button class="copy-btn" type="button" id="copyBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+          <span id="copyLabel">نسخ البريد</span>
+        </button>
       </div>
-    </div>
+      <span id="copyStatus" class="visually-hidden" role="status" aria-live="polite"></span>
+    </section>
 
-    <div class="features-grid">
-      <div class="feature-item">
-        <span class="feature-icon">✨</span>
+    <div class="features-bar" aria-label="مميزات المتجر">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4" rx="1"></rect>
+          <path d="M12 8v13"></path>
+          <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
+          <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
+        </svg>
         <span>منتجات حصرية</span>
       </div>
-      <div class="feature-item">
-        <span class="feature-icon">🎧</span>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"></path>
+        </svg>
         <span>دعم فني 24/7</span>
       </div>
-      <div class="feature-item">
-        <span class="feature-icon">🚚</span>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path>
+          <path d="M15 18H9"></path>
+          <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path>
+          <circle cx="17" cy="18" r="2"></circle>
+          <circle cx="7" cy="18" r="2"></circle>
+        </svg>
         <span>شحن سريع وموثوق</span>
       </div>
     </div>
 
-    <div class="footer">
-      © 2026 oooo88 • جميع الحقوق محفوظة
-    </div>
-  </div>
+    <footer class="footer">© 2026 • oooo88 • جميع الحقوق محفوظة</footer>
+  </main>
 
   <script>
     const copyBtn = document.getElementById("copyBtn");
+    const copyLabel = document.getElementById("copyLabel");
+    const copyStatus = document.getElementById("copyStatus");
     const emailText = document.getElementById("emailText").textContent.trim();
+    let copyResetTimer;
+
+    async function copyEmail() {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(emailText);
+          return;
+        } catch {
+          // Use the legacy copy method if clipboard permissions are unavailable.
+        }
+      }
+
+      const temporaryInput = document.createElement("textarea");
+      temporaryInput.value = emailText;
+      temporaryInput.setAttribute("readonly", "");
+      temporaryInput.style.position = "fixed";
+      temporaryInput.style.opacity = "0";
+      document.body.appendChild(temporaryInput);
+      temporaryInput.select();
+
+      let copied;
+      try {
+        copied = document.execCommand("copy");
+      } finally {
+        temporaryInput.remove();
+      }
+      if (!copied) {
+        throw new Error("Clipboard copy was not available");
+      }
+    }
 
     copyBtn.addEventListener("click", async () => {
+      clearTimeout(copyResetTimer);
       try {
-        await navigator.clipboard.writeText(emailText);
-        copyBtn.textContent = "تم النسخ ✓";
+        await copyEmail();
+        copyLabel.textContent = "تم النسخ ✓";
+        copyStatus.textContent = "تم نسخ البريد الإلكتروني";
       } catch {
-        copyBtn.textContent = "فشل النسخ";
+        copyLabel.textContent = "تعذر النسخ";
+        copyStatus.textContent = "تعذر نسخ البريد الإلكتروني. حدده وانسخه يدويًا.";
       }
-      setTimeout(() => {
-        copyBtn.textContent = "نسخ البريد";
+
+      copyResetTimer = setTimeout(() => {
+        copyLabel.textContent = "نسخ البريد";
+        copyStatus.textContent = "";
       }, 1800);
     });
   </script>
