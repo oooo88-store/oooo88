@@ -66,6 +66,146 @@
       backdrop-filter: blur(10px);
     }
 
+    .account-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      margin: -6px 0 10px;
+    }
+
+    .account-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 11px;
+      color: #e9edf5;
+      background: rgba(16, 19, 27, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font: inherit;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .google-mark {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+    }
+
+    .account-avatar {
+      width: 26px;
+      height: 26px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #d8e0ee;
+      color: #1b2330;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .account-btn.logged-in .account-avatar {
+      display: inline-flex;
+    }
+
+    .login-modal {
+      width: min(calc(100% - 32px), 380px);
+      padding: 0;
+      color: var(--text);
+      background: #12151b;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    .login-modal::backdrop {
+      background: rgba(3, 5, 8, 0.74);
+      backdrop-filter: blur(5px);
+    }
+
+    .login-panel {
+      padding: 18px;
+    }
+
+    .login-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .login-head h2 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .login-close {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd2df;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .demo-warning {
+      margin-bottom: 12px;
+      color: #aaa9a4;
+      font-size: 11px;
+      line-height: 1.7;
+      text-align: right;
+    }
+
+    .login-form {
+      display: grid;
+      gap: 9px;
+    }
+
+    .login-form label {
+      color: #cfd4df;
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    .login-form input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      color: #f4f5f7;
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 12px;
+    }
+
+    .google-demo-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 3px;
+      color: #20242b;
+      background: #f7f8fa;
+      border: 1px solid #e4e7ec;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+    }
+
     .dot {
       width: 8px;
       height: 8px;
@@ -340,6 +480,44 @@
       <span>الواجهة الرسمية • oooo88</span>
     </div>
 
+    <div class="account-row">
+      <button class="account-btn" id="accountBtn" type="button" aria-haspopup="dialog">
+        <span class="account-avatar" id="accountAvatar" aria-hidden="true"></span>
+        <svg class="google-mark" viewBox="0 0 18 18" aria-hidden="true">
+          <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>
+          <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.35 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18Z"/>
+          <path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33Z"/>
+          <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.43 1.34l2.58-2.58A8.65 8.65 0 0 0 9 0 9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.65 3.58 9 3.58Z"/>
+        </svg>
+        <span id="accountLabel">تسجيل دخول Google</span>
+      </button>
+    </div>
+
+    <dialog class="login-modal" id="loginModal" aria-labelledby="loginTitle">
+      <div class="login-panel">
+        <div class="login-head">
+          <h2 id="loginTitle">تسجيل الدخول التجريبي</h2>
+          <button class="login-close" id="loginClose" type="button" aria-label="إغلاق">×</button>
+        </div>
+        <p class="demo-warning">نمط تجريبي للواجهة فقط؛ لا يتصل بحساب Google ولا يحفظ معلوماتك على الخادم.</p>
+        <form class="login-form" id="demoLoginForm">
+          <label for="demoName">الاسم</label>
+          <input id="demoName" name="name" type="text" autocomplete="name" maxlength="40" required />
+          <label for="demoEmail">البريد الإلكتروني التجريبي</label>
+          <input id="demoEmail" name="email" type="email" autocomplete="email" maxlength="120" required />
+          <button class="google-demo-btn" type="submit">
+            <svg class="google-mark" viewBox="0 0 18 18" aria-hidden="true">
+              <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>
+              <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.35 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18Z"/>
+              <path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33Z"/>
+              <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.43 1.34l2.58-2.58A8.65 8.65 0 0 0 9 0 9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.65 3.58 9 3.58Z"/>
+            </svg>
+            <span>متابعة بحساب تجريبي</span>
+          </button>
+        </form>
+      </div>
+    </dialog>
+
     <div class="logo-wrapper">
       <img class="brand-logo" src="logo.png" alt="oooo88" />
     </div>
@@ -429,7 +607,70 @@
     const copyLabel = document.getElementById("copyLabel");
     const copyStatus = document.getElementById("copyStatus");
     const emailText = document.getElementById("emailText").textContent.trim();
+    const accountBtn = document.getElementById("accountBtn");
+    const accountLabel = document.getElementById("accountLabel");
+    const accountAvatar = document.getElementById("accountAvatar");
+    const loginModal = document.getElementById("loginModal");
+    const loginClose = document.getElementById("loginClose");
+    const demoLoginForm = document.getElementById("demoLoginForm");
     let copyResetTimer;
+
+    function getDemoUser() {
+      try {
+        return JSON.parse(sessionStorage.getItem("oooo88_demo_user"));
+      } catch {
+        return null;
+      }
+    }
+
+    function renderDemoUser() {
+      const user = getDemoUser();
+      if (!user) {
+        accountBtn.classList.remove("logged-in");
+        accountLabel.textContent = "تسجيل دخول Google";
+        accountAvatar.textContent = "";
+        return;
+      }
+      accountBtn.classList.add("logged-in");
+      accountLabel.textContent = user.name;
+      accountAvatar.textContent = user.name.trim().charAt(0).toUpperCase() || "م";
+    }
+
+    accountBtn.addEventListener("click", () => {
+      if (typeof loginModal.showModal === "function") {
+        const user = getDemoUser();
+        if (user) {
+          document.getElementById("demoName").value = user.name;
+          document.getElementById("demoEmail").value = user.email;
+        }
+        loginModal.showModal();
+      }
+    });
+
+    loginClose.addEventListener("click", () => loginModal.close());
+
+    loginModal.addEventListener("click", (event) => {
+      if (event.target === loginModal) {
+        loginModal.close();
+      }
+    });
+
+    demoLoginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("demoName").value.trim();
+      const email = document.getElementById("demoEmail").value.trim();
+      if (!name || !email) return;
+      sessionStorage.setItem("oooo88_demo_user", JSON.stringify({ name, email }));
+      renderDemoUser();
+      loginModal.close();
+      const redirect = sessionStorage.getItem("oooo88_redirect_after_login");
+      if (redirect === "raffle.html") {
+        sessionStorage.removeItem("oooo88_redirect_after_login");
+        window.location.href = "raffle.html";
+      }
+    });
+
+    renderDemoUser();
 
     async function copyEmail() {
       if (navigator.clipboard && window.isSecureContext) {

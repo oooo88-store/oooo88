@@ -485,5 +485,18 @@
       <span>© 2026 oooo88</span>
     </footer>
   </main>
+  <script>
+    let demoUser = null;
+    try {
+      demoUser = JSON.parse(sessionStorage.getItem("oooo88_demo_user"));
+    } catch {
+      demoUser = null;
+    }
+
+    if (!demoUser) {
+      sessionStorage.setItem("oooo88_redirect_after_login", "raffle.html");
+      window.location.replace("index.html");
+    }
+  </script>
 </body>
 </html>
