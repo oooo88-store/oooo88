@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-labelledby="title">
+  <title id="title">oooo88</title>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1f2f5"/>
+      <stop offset=".22" stop-color="#aeb2bd"/>
+      <stop offset=".48" stop-color="#4f535d"/>
+      <stop offset=".72" stop-color="#cfd2d8"/>
+      <stop offset="1" stop-color="#777b87"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#000" flood-opacity=".7"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="url(#metal)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <path d="M180 24 215 44v40l-35 20-35-20V44Z"/>
+  </g>
+  <g fill="none" stroke="#f4f5f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <path d="M167 50h-13c-10 0-18 8-18 18v20c0 10 8 18 18 18h12c10 0 18-8 18-18V74"/>
+    <path d="M168 50c9 0 16 7 16 16s-7 16-16 16h-14c-9 0-16 7-16 16"/>
+  </g>
+  <text x="180" y="192" text-anchor="middle" direction="ltr" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="700" letter-spacing="-7" fill="url(#metal)" stroke="#24262d" stroke-width="2" paint-order="stroke" filter="url(#shadow)">oooo88</text>
+</svg>
