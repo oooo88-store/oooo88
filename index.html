@@ -69,7 +69,9 @@
     .account-row {
       width: 100%;
       display: flex;
-      justify-content: flex-end;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
       margin: -6px 0 10px;
     }
 
@@ -94,21 +96,74 @@
       flex: 0 0 auto;
     }
 
-    .account-avatar {
-      width: 26px;
-      height: 26px;
+    .account-details {
+      width: min(100%, 290px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      text-align: right;
+      background: rgba(16, 19, 27, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .account-details[hidden] {
       display: none;
+    }
+
+    .account-profile-avatar {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
       background: #d8e0ee;
       color: #1b2330;
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
     }
 
-    .account-btn.logged-in .account-avatar {
-      display: inline-flex;
+    .account-identity {
+      min-width: 0;
+      flex: 1;
+      display: grid;
+      gap: 2px;
+    }
+
+    .account-identity strong,
+    .account-identity span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .account-identity strong {
+      color: #f0f2f6;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .account-identity span {
+      color: var(--muted);
+      font-size: 10px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .logout-btn {
+      min-height: 32px;
+      padding: 0 9px;
+      color: #e9edf5;
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 10.5px;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
     .login-modal {
@@ -468,7 +523,6 @@
 
     <div class="account-row">
       <button class="account-btn" id="accountBtn" type="button" aria-haspopup="dialog">
-        <span class="account-avatar" id="accountAvatar" aria-hidden="true"></span>
         <svg class="google-mark" viewBox="0 0 18 18" aria-hidden="true">
           <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>
           <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.35 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18Z"/>
@@ -477,6 +531,14 @@
         </svg>
         <span id="accountLabel">تسجيل دخول Google</span>
       </button>
+      <div class="account-details" id="accountDetails" aria-live="polite" hidden>
+        <span class="account-profile-avatar" id="accountAvatar" aria-hidden="true"></span>
+        <span class="account-identity">
+          <strong id="accountName"></strong>
+          <span id="accountEmail"></span>
+        </span>
+        <button class="logout-btn" id="logoutBtn" type="button">تسجيل الخروج</button>
+      </div>
     </div>
 
     <dialog class="login-modal" id="loginModal" aria-labelledby="loginTitle">
@@ -602,13 +664,15 @@
     const accountBtn = document.getElementById("accountBtn");
     const accountLabel = document.getElementById("accountLabel");
     const accountAvatar = document.getElementById("accountAvatar");
+    const accountDetails = document.getElementById("accountDetails");
+    const accountName = document.getElementById("accountName");
+    const accountEmail = document.getElementById("accountEmail");
+    const logoutBtn = document.getElementById("logoutBtn");
     const loginModal = document.getElementById("loginModal");
     const loginClose = document.getElementById("loginClose");
     const loginMessage = document.getElementById("loginMessage");
     const googleLoginBtn = document.getElementById("googleLoginBtn");
     let copyResetTimer;
-    let currentUser = null;
-
     function showLoginError(error) {
       const messages = {
         "auth/account-exists-with-different-credential": "هذا البريد مرتبط بطريقة تسجيل دخول أخرى. جرّب الطريقة السابقة أو تواصل معنا.",
@@ -624,10 +688,10 @@
     }
 
     function renderUser(user) {
-      currentUser = user;
       if (!user) {
         googleLoginBtn.disabled = false;
-        accountBtn.classList.remove("logged-in");
+        accountBtn.hidden = false;
+        accountDetails.hidden = true;
         accountLabel.textContent = "تسجيل دخول Google";
         accountAvatar.textContent = "";
         accountBtn.removeAttribute("title");
@@ -637,22 +701,21 @@
       }
 
       const name = user.displayName || user.email || "مستخدم";
-      accountBtn.classList.add("logged-in");
-      accountLabel.textContent = "تسجيل الخروج";
+      accountBtn.hidden = true;
+      accountDetails.hidden = false;
+      accountName.textContent = name;
+      accountEmail.textContent = user.email || "";
       accountAvatar.textContent = name.trim().charAt(0).toUpperCase() || "م";
-      accountBtn.title = user.email || name;
-      accountBtn.removeAttribute("aria-haspopup");
-      accountBtn.setAttribute("aria-label", `تسجيل الخروج من حساب ${user.email || name}`);
       if (loginModal.open) loginModal.close();
     }
 
     accountBtn.addEventListener("click", () => {
-      if (currentUser) {
-        signOut(auth).catch(showLoginError);
-        return;
-      }
       loginMessage.textContent = "سجّل الدخول باستخدام حساب Google للمتابعة.";
       loginModal.showModal();
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      signOut(auth).catch(showLoginError);
     });
 
     loginClose.addEventListener("click", () => loginModal.close());
@@ -667,25 +730,32 @@
       googleLoginBtn.disabled = true;
       loginMessage.textContent = "جارٍ الاتصال بحساب Google…";
       try {
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-          await signInWithRedirect(auth, googleProvider);
-        } else {
-          await signInWithPopup(auth, googleProvider);
-        }
+        await signInWithPopup(auth, googleProvider);
       } catch (error) {
+        if (error.code === "auth/popup-blocked") {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirectError) {
+            error = redirectError;
+          }
+        }
         googleLoginBtn.disabled = false;
         showLoginError(error);
       }
     });
 
     getRedirectResult(auth).catch(showLoginError);
-    onAuthStateChanged(auth, (user) => {
-      renderUser(user);
-      if (user && new URLSearchParams(window.location.search).get("redirect") === "raffle.html") {
-        window.location.replace(new URL("raffle.html", window.location.href));
-      }
-    });
+    onAuthStateChanged(
+      auth,
+      (user) => {
+        renderUser(user);
+        if (user && new URLSearchParams(window.location.search).get("redirect") === "raffle.html") {
+          window.location.replace(new URL("raffle.html", window.location.href));
+        }
+      },
+      showLoginError,
+    );
 
     async function copyEmail() {
       if (navigator.clipboard && window.isSecureContext) {
