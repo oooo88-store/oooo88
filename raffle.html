@@ -14,7 +14,6 @@
       --gold-light: #f1dfb5;
       --muted: #a5a4a1;
       --panel: rgba(24, 25, 29, 0.94);
-      --line: rgba(230, 205, 157, 0.2);
       --text: #f7f5ef;
     }
 
@@ -81,27 +80,20 @@
 
     .hero {
       position: relative;
-      min-height: 202px;
-      margin: 18px 0 15px;
+      min-height: 194px;
+      margin: 8px 0 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 50% 66%, rgba(201, 157, 83, 0.16), transparent 48%),
-        linear-gradient(145deg, #211e19, #121316 72%);
-      box-shadow: inset 0 1px rgba(255, 247, 226, 0.05), 0 12px 30px rgba(0, 0, 0, 0.24);
+      overflow: visible;
+      background: radial-gradient(ellipse at 50% 60%, rgba(174, 130, 62, 0.13), transparent 69%);
       text-align: center;
     }
 
     .hero-art {
       display: block;
       width: 100%;
-      height: 200px;
-      object-fit: cover;
-      object-position: center;
+      height: 194px;
     }
 
     .eyebrow {
@@ -338,7 +330,99 @@
     </header>
 
     <section class="hero" aria-label="رسم توضيحي للسحب والجوائز">
-      <img class="hero-art" src="draw-prizes.webp" alt="أسطوانة سحب ذهبية وجوائز تقنية وهدايا" />
+      <svg class="hero-art" viewBox="0 0 400 200" role="img" aria-labelledby="drawArtTitle">
+        <title id="drawArtTitle">أسطوانة سحب ذهبية مع تذاكر وهدايا</title>
+        <defs>
+          <radialGradient id="sceneGlow">
+            <stop offset="0" stop-color="#b58a4c" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#b58a4c" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2dfa9"/>
+            <stop offset=".18" stop-color="#8f6936"/>
+            <stop offset=".38" stop-color="#e4c27e"/>
+            <stop offset=".57" stop-color="#78542c"/>
+            <stop offset=".78" stop-color="#d8b775"/>
+            <stop offset="1" stop-color="#684a27"/>
+          </linearGradient>
+          <linearGradient id="metalLight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f9e9bd"/>
+            <stop offset=".45" stop-color="#b38a4c"/>
+            <stop offset="1" stop-color="#72512c"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f4e3b8" stop-opacity=".18"/>
+            <stop offset=".5" stop-color="#d8b875" stop-opacity=".04"/>
+            <stop offset="1" stop-color="#f4e3b8" stop-opacity=".12"/>
+          </linearGradient>
+          <linearGradient id="gift" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#3a3023"/>
+            <stop offset="1" stop-color="#171719"/>
+          </linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+            <feOffset dy="4" result="offset"/>
+            <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+            <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <ellipse cx="200" cy="106" rx="174" ry="92" fill="url(#sceneGlow)"/>
+        <ellipse cx="200" cy="174" rx="144" ry="12" fill="#000" opacity=".38"/>
+
+        <g opacity=".95" filter="url(#softShadow)">
+          <g transform="translate(40 43) rotate(-17)">
+            <rect x="0" y="0" width="57" height="31" rx="4" fill="url(#metal)" stroke="#f1dba8" stroke-opacity=".7"/>
+            <path d="M9 9h38M9 15h29M9 22h34" stroke="#48351f" stroke-opacity=".72" stroke-width="1.5"/>
+            <path d="M5 5v21" stroke="#f8e9c2" stroke-opacity=".5" stroke-dasharray="2 3"/>
+          </g>
+          <g transform="translate(304 38) rotate(14)">
+            <rect x="0" y="0" width="53" height="29" rx="4" fill="url(#metal)" stroke="#f1dba8" stroke-opacity=".7"/>
+            <path d="M8 8h36M8 14h27M8 21h33" stroke="#48351f" stroke-opacity=".72" stroke-width="1.4"/>
+            <path d="M48 4v20" stroke="#f8e9c2" stroke-opacity=".5" stroke-dasharray="2 3"/>
+          </g>
+        </g>
+
+        <g filter="url(#softShadow)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m160 143-9 25m89-25 9 25m-116 2h152" fill="none" stroke="url(#metal)" stroke-width="6"/>
+          <path d="M139 80c0-25 27-43 61-43s61 18 61 43v33c0 25-27 43-61 43s-61-18-61-43V80Z" fill="url(#glass)" stroke="url(#metal)" stroke-width="4"/>
+          <ellipse cx="139" cy="96" rx="20" ry="49" fill="#171719" fill-opacity=".72" stroke="url(#metalLight)" stroke-width="4"/>
+          <ellipse cx="261" cy="96" rx="20" ry="49" fill="url(#glass)" stroke="url(#metalLight)" stroke-width="4"/>
+          <path d="M159 51v89m82-89v89M159 96h82" fill="none" stroke="url(#metalLight)" stroke-width="2.3" opacity=".8"/>
+          <path d="M174 43v-9h52v9m-26-9V20" fill="none" stroke="url(#metal)" stroke-width="5"/>
+          <circle cx="200" cy="19" r="5" fill="#e9ce91" stroke="url(#metalLight)" stroke-width="2"/>
+          <circle cx="139" cy="96" r="7" fill="#211c15" stroke="url(#metal)" stroke-width="3"/>
+        </g>
+
+        <g fill="#d7b574" stroke="#f0d9a2" stroke-width="1.2">
+          <circle cx="177" cy="77" r="5"/><circle cx="204" cy="66" r="4.5"/>
+          <circle cx="227" cy="84" r="5"/><circle cx="190" cy="99" r="4"/>
+          <circle cx="218" cy="112" r="4.5"/><circle cx="173" cy="119" r="4"/>
+          <circle cx="200" cy="132" r="4"/>
+        </g>
+
+        <g filter="url(#softShadow)" stroke="url(#metal)" stroke-linejoin="round">
+          <g transform="translate(88 123)">
+            <path d="M0 10h39v35H0z" fill="url(#gift)" stroke-width="2"/>
+            <path d="M-3 10 19.5 0 43 10M19.5 1v44M0 20h39" fill="none" stroke-width="2"/>
+            <path d="M13 1c-10-10 3-13 7 0 5-13 17-9 0 0" fill="none" stroke-width="2"/>
+          </g>
+          <g transform="translate(278 124)">
+            <path d="M0 8h29v38H0z" fill="#17191e" stroke-width="2"/>
+            <path d="M4 13h21v28H4z" fill="#23262d" stroke-width="1"/>
+            <circle cx="14.5" cy="44" r="1.3" fill="#e3c37e" stroke="none"/>
+            <path d="M29 24h9v18h-9m4 0v7m-8 0h16" fill="none" stroke-width="2"/>
+          </g>
+        </g>
+
+        <g fill="url(#metalLight)" stroke="#e9d29d" stroke-width="1">
+          <ellipse cx="111" cy="165" rx="10" ry="4"/>
+          <path d="M102 162v5m4-6v7m4-7v7m4-6v5"/>
+          <ellipse cx="292" cy="169" rx="12" ry="4"/>
+          <ellipse cx="292" cy="167" rx="12" ry="4" fill="#a77c43"/>
+          <ellipse cx="292" cy="165" rx="12" ry="4"/>
+        </g>
+      </svg>
     </section>
 
     <p class="eyebrow">صفحة مستقلة • تفاصيل قريبًا</p>
