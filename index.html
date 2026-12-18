@@ -10,12 +10,12 @@
   <style>
     :root {
       color-scheme: dark;
-      --surface: rgba(18, 26, 48, 0.92);
-      --border: rgba(166, 194, 255, 0.12);
-      --border-strong: rgba(177, 203, 255, 0.22);
+      --surface: rgba(19, 22, 30, 0.88);
+      --border: rgba(205, 215, 235, 0.1);
+      --border-strong: rgba(205, 215, 235, 0.17);
       --text: #f5f5f7;
       --muted: #989aa6;
-      --glow: rgba(58, 99, 181, 0.22);
+      --glow: rgba(82, 102, 143, 0.13);
     }
 
     * {
@@ -29,21 +29,21 @@
       min-height: 100dvh;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background:
-        radial-gradient(700px 520px at 50% -8%, var(--glow), transparent 72%),
-        radial-gradient(620px 480px at 100% 100%, rgba(39, 67, 123, 0.24), transparent 70%),
-        linear-gradient(180deg, #101521 0%, #070b14 55%, #05070c 100%);
+        radial-gradient(620px 460px at 50% 5%, var(--glow), transparent 72%),
+        radial-gradient(560px 420px at 100% 100%, rgba(54, 64, 82, 0.12), transparent 70%),
+        linear-gradient(180deg, #101217 0%, #090b10 55%, #06070a 100%);
       color: var(--text);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px;
+      padding: 22px 16px;
       overflow-x: hidden;
     }
 
     .container {
       width: 100%;
-      max-width: 430px;
+      max-width: 410px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -54,15 +54,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 450;
       color: #d9dfeb;
       border: 1px solid var(--border-strong);
       background: rgba(17, 27, 49, 0.88);
-      padding: 7px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 24px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
       backdrop-filter: blur(10px);
     }
 
@@ -76,18 +76,20 @@
 
     .logo-wrapper {
       width: 100%;
-      margin: 0 auto 12px;
+      margin: 0 auto 8px;
+      padding: 8px 0 3px;
+      background: radial-gradient(ellipse at center, rgba(160, 170, 190, 0.07), transparent 68%);
+      border-radius: 50%;
     }
 
     .brand-logo {
       display: block;
-      width: 320px;
-      max-width: 86%;
+      width: 270px;
+      max-width: 76%;
       height: auto;
       margin: 0 auto;
       image-rendering: -webkit-optimize-contrast;
-      mix-blend-mode: screen;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.38));
     }
 
     h1 {
@@ -96,10 +98,10 @@
 
     .subtitle {
       color: #c7cbd4;
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.65;
       max-width: 340px;
-      margin: 0 auto 26px;
+      margin: 0 auto 20px;
       font-weight: 400;
     }
 
@@ -107,8 +109,8 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 26px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .btn {
@@ -117,18 +119,18 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      min-height: 52px;
-      border-radius: 14px;
+      min-height: 46px;
+      border-radius: 12px;
       font: inherit;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 500;
       text-decoration: none;
       transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
     .btn svg {
-      width: 19px;
-      height: 19px;
+      width: 17px;
+      height: 17px;
       flex-shrink: 0;
     }
 
@@ -136,7 +138,7 @@
       background: linear-gradient(90deg, #f7f7f7 0%, #fff 50%, #f0f1f4 100%);
       color: #0b0c10;
       border: 1px solid #fff;
-      box-shadow: 0 10px 28px rgba(218, 229, 255, 0.13);
+      box-shadow: 0 7px 20px rgba(218, 229, 255, 0.1);
     }
 
     .btn-upcoming {
@@ -148,7 +150,7 @@
       background: rgba(15, 22, 42, 0.96);
       color: #f3f4f6;
       border: 1px solid var(--border-strong);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       backdrop-filter: blur(8px);
     }
 
@@ -157,7 +159,7 @@
       color: #fff3d4;
       background: linear-gradient(110deg, #332719 0%, #80602d 48%, #3b2b1b 100%);
       border: 1px solid rgba(238, 198, 122, 0.72);
-      box-shadow: 0 8px 26px rgba(158, 112, 42, 0.22), inset 0 1px rgba(255, 246, 220, 0.2);
+      box-shadow: 0 6px 18px rgba(158, 112, 42, 0.16), inset 0 1px rgba(255, 246, 220, 0.14);
     }
 
     .btn-draw:hover {
@@ -172,16 +174,16 @@
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      margin-bottom: 20px;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 16px;
       text-align: right;
     }
 
     .contact-label {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       font-weight: 400;
     }
 
@@ -200,7 +202,7 @@
     .email-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       direction: rtl;
     }
 
@@ -212,12 +214,12 @@
       background: rgba(15, 22, 42, 0.96);
       color: #e5e7eb;
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 0 14px;
-      min-height: 44px;
+      border-radius: 9px;
+      padding: 0 12px;
+      min-height: 40px;
       font: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 450;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.2s ease;
@@ -241,16 +243,16 @@
     .email-box {
       flex: 1;
       min-width: 0;
-      min-height: 44px;
+      min-height: 40px;
       display: flex;
       align-items: center;
       justify-content: flex-start;
       padding: 0 12px;
       background: rgba(7, 11, 23, 0.94);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 9px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
+      font-size: 12px;
       color: #f3f4f6;
       direction: ltr;
       overflow: hidden;
@@ -266,8 +268,8 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 8px;
-      margin-bottom: 24px;
+      padding: 10px 7px;
+      margin-bottom: 18px;
     }
 
     .feature {
@@ -277,7 +279,7 @@
       justify-content: center;
       gap: 4px;
       padding: 0 4px;
-      font-size: 11px;
+      font-size: 10px;
       color: #d1d5db;
       line-height: 1.4;
     }
@@ -287,14 +289,14 @@
     }
 
     .feature svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       color: #e5e7eb;
       flex-shrink: 0;
     }
 
     .footer {
-      font-size: 12px;
+      font-size: 11px;
       color: #7c808c;
     }
 
@@ -311,8 +313,8 @@
       }
 
       .email-box {
-        font-size: 11.5px;
-        padding: 0 12px;
+        font-size: 11px;
+        padding: 0 10px;
       }
 
       .copy-btn {
