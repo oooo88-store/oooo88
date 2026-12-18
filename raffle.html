@@ -485,18 +485,14 @@
       <span>© 2026 oooo88</span>
     </footer>
   </main>
-  <script>
-    let demoUser = null;
-    try {
-      demoUser = JSON.parse(sessionStorage.getItem("oooo88_demo_user"));
-    } catch {
-      demoUser = null;
-    }
+  <script type="module">
+    import { auth, onAuthStateChanged } from "./firebase.js";
 
-    if (!demoUser) {
-      sessionStorage.setItem("oooo88_redirect_after_login", "raffle.html");
-      window.location.replace("index.html");
-    }
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace(new URL("index.html?redirect=raffle.html", window.location.href));
+      }
+    });
   </script>
 </body>
 </html>

@@ -157,7 +157,7 @@
       cursor: pointer;
     }
 
-    .demo-warning {
+    .login-message {
       margin-bottom: 12px;
       color: #aaa9a4;
       font-size: 11px;
@@ -166,29 +166,10 @@
     }
 
     .login-form {
-      display: grid;
-      gap: 9px;
+      display: block;
     }
 
-    .login-form label {
-      color: #cfd4df;
-      font-size: 11.5px;
-      text-align: right;
-    }
-
-    .login-form input {
-      width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      color: #f4f5f7;
-      background: #0b0d12;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font: inherit;
-      font-size: 12px;
-    }
-
-    .google-demo-btn {
+    .google-login-btn {
       width: 100%;
       min-height: 44px;
       display: flex;
@@ -204,6 +185,11 @@
       font-size: 13px;
       font-weight: 550;
       cursor: pointer;
+    }
+
+    .google-login-btn:disabled {
+      cursor: wait;
+      opacity: 0.65;
     }
 
     .dot {
@@ -496,25 +482,21 @@
     <dialog class="login-modal" id="loginModal" aria-labelledby="loginTitle">
       <div class="login-panel">
         <div class="login-head">
-          <h2 id="loginTitle">تسجيل الدخول التجريبي</h2>
+          <h2 id="loginTitle">تسجيل الدخول</h2>
           <button class="login-close" id="loginClose" type="button" aria-label="إغلاق">×</button>
         </div>
-        <p class="demo-warning">نمط تجريبي للواجهة فقط؛ لا يتصل بحساب Google ولا يحفظ معلوماتك على الخادم.</p>
-        <form class="login-form" id="demoLoginForm">
-          <label for="demoName">الاسم</label>
-          <input id="demoName" name="name" type="text" autocomplete="name" maxlength="40" required />
-          <label for="demoEmail">البريد الإلكتروني التجريبي</label>
-          <input id="demoEmail" name="email" type="email" autocomplete="email" maxlength="120" required />
-          <button class="google-demo-btn" type="submit">
+        <p class="login-message" id="loginMessage" role="status" aria-live="polite">سجّل الدخول باستخدام حساب Google للمتابعة.</p>
+        <div class="login-form">
+          <button class="google-login-btn" id="googleLoginBtn" type="button">
             <svg class="google-mark" viewBox="0 0 18 18" aria-hidden="true">
               <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.26-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z"/>
               <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.35 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18Z"/>
               <path fill="#FBBC05" d="M3.96 10.71A5.41 5.41 0 0 1 3.68 9c0-.6.1-1.17.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3-2.33Z"/>
               <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.43 1.34l2.58-2.58A8.65 8.65 0 0 0 9 0 9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.65 3.58 9 3.58Z"/>
             </svg>
-            <span>متابعة بحساب تجريبي</span>
+            <span>المتابعة باستخدام Google</span>
           </button>
-        </form>
+        </div>
       </div>
     </dialog>
 
@@ -602,7 +584,17 @@
     <footer class="footer">© 2026 • oooo88 • جميع الحقوق محفوظة</footer>
   </main>
 
-  <script>
+  <script type="module">
+    import {
+      auth,
+      getRedirectResult,
+      googleProvider,
+      onAuthStateChanged,
+      signInWithPopup,
+      signInWithRedirect,
+      signOut,
+    } from "./firebase.js";
+
     const copyBtn = document.getElementById("copyBtn");
     const copyLabel = document.getElementById("copyLabel");
     const copyStatus = document.getElementById("copyStatus");
@@ -612,39 +604,55 @@
     const accountAvatar = document.getElementById("accountAvatar");
     const loginModal = document.getElementById("loginModal");
     const loginClose = document.getElementById("loginClose");
-    const demoLoginForm = document.getElementById("demoLoginForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const googleLoginBtn = document.getElementById("googleLoginBtn");
     let copyResetTimer;
+    let currentUser = null;
 
-    function getDemoUser() {
-      try {
-        return JSON.parse(sessionStorage.getItem("oooo88_demo_user"));
-      } catch {
-        return null;
-      }
+    function showLoginError(error) {
+      const messages = {
+        "auth/account-exists-with-different-credential": "هذا البريد مرتبط بطريقة تسجيل دخول أخرى. جرّب الطريقة السابقة أو تواصل معنا.",
+        "auth/cancelled-popup-request": "تم إلغاء محاولة تسجيل الدخول. حاول مرة أخرى.",
+        "auth/network-request-failed": "تعذر الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+        "auth/popup-blocked": "المتصفح منع نافذة Google. اسمح بالنوافذ المنبثقة ثم حاول مرة أخرى.",
+        "auth/popup-closed-by-user": "أُغلقت نافذة Google قبل اكتمال تسجيل الدخول. حاول مرة أخرى.",
+        "auth/too-many-requests": "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+        "auth/unauthorized-domain": "هذا النطاق غير مصرح به في Firebase. تحقق من النطاقات المصرح بها.",
+      };
+      loginMessage.textContent = messages[error.code] || "تعذر تسجيل الدخول باستخدام Google. حاول مرة أخرى.";
+      if (!loginModal.open) loginModal.showModal();
     }
 
-    function renderDemoUser() {
-      const user = getDemoUser();
+    function renderUser(user) {
+      currentUser = user;
       if (!user) {
+        googleLoginBtn.disabled = false;
         accountBtn.classList.remove("logged-in");
         accountLabel.textContent = "تسجيل دخول Google";
         accountAvatar.textContent = "";
+        accountBtn.removeAttribute("title");
+        accountBtn.setAttribute("aria-haspopup", "dialog");
+        accountBtn.setAttribute("aria-label", "تسجيل دخول Google");
         return;
       }
+
+      const name = user.displayName || user.email || "مستخدم";
       accountBtn.classList.add("logged-in");
-      accountLabel.textContent = user.name;
-      accountAvatar.textContent = user.name.trim().charAt(0).toUpperCase() || "م";
+      accountLabel.textContent = "تسجيل الخروج";
+      accountAvatar.textContent = name.trim().charAt(0).toUpperCase() || "م";
+      accountBtn.title = user.email || name;
+      accountBtn.removeAttribute("aria-haspopup");
+      accountBtn.setAttribute("aria-label", `تسجيل الخروج من حساب ${user.email || name}`);
+      if (loginModal.open) loginModal.close();
     }
 
     accountBtn.addEventListener("click", () => {
-      if (typeof loginModal.showModal === "function") {
-        const user = getDemoUser();
-        if (user) {
-          document.getElementById("demoName").value = user.name;
-          document.getElementById("demoEmail").value = user.email;
-        }
-        loginModal.showModal();
+      if (currentUser) {
+        signOut(auth).catch(showLoginError);
+        return;
       }
+      loginMessage.textContent = "سجّل الدخول باستخدام حساب Google للمتابعة.";
+      loginModal.showModal();
     });
 
     loginClose.addEventListener("click", () => loginModal.close());
@@ -655,22 +663,29 @@
       }
     });
 
-    demoLoginForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("demoName").value.trim();
-      const email = document.getElementById("demoEmail").value.trim();
-      if (!name || !email) return;
-      sessionStorage.setItem("oooo88_demo_user", JSON.stringify({ name, email }));
-      renderDemoUser();
-      loginModal.close();
-      const redirect = sessionStorage.getItem("oooo88_redirect_after_login");
-      if (redirect === "raffle.html") {
-        sessionStorage.removeItem("oooo88_redirect_after_login");
-        window.location.href = "raffle.html";
+    googleLoginBtn.addEventListener("click", async () => {
+      googleLoginBtn.disabled = true;
+      loginMessage.textContent = "جارٍ الاتصال بحساب Google…";
+      try {
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile) {
+          await signInWithRedirect(auth, googleProvider);
+        } else {
+          await signInWithPopup(auth, googleProvider);
+        }
+      } catch (error) {
+        googleLoginBtn.disabled = false;
+        showLoginError(error);
       }
     });
 
-    renderDemoUser();
+    getRedirectResult(auth).catch(showLoginError);
+    onAuthStateChanged(auth, (user) => {
+      renderUser(user);
+      if (user && new URLSearchParams(window.location.search).get("redirect") === "raffle.html") {
+        window.location.replace(new URL("raffle.html", window.location.href));
+      }
+    });
 
     async function copyEmail() {
       if (navigator.clipboard && window.isSecureContext) {
