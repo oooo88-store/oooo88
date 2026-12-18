@@ -229,6 +229,21 @@
       font-size: 13px;
     }
 
+    .purchase-button {
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 14px;
+      color: #332514;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      background: linear-gradient(100deg, #c9a05b, #f1d89e 50%, #c39a55);
+      border: 1px solid #e8cd91;
+      border-radius: 11px;
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
     .code-input {
       width: 100%;
       min-height: 48px;
@@ -397,6 +412,7 @@
     </section>
 
     <section class="entry-card" aria-labelledby="entryTitle">
+      <button class="purchase-button" type="button" disabled aria-disabled="true">شراء كود الدخول — قريبًا</button>
       <label class="entry-label" id="entryTitle" for="entryCode">أدخل رقم بطاقة السحب أو الكود</label>
       <input class="code-input" id="entryCode" type="text" placeholder="التسجيل غير متاح حاليًا" disabled />
       <button class="entry-button" type="button" disabled aria-disabled="true">التسجيل غير متاح الآن</button>
