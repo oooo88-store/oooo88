@@ -232,7 +232,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      padding: 0 14px;
+      padding: 0 12px;
       background: rgba(7, 11, 23, 0.94);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -249,7 +249,7 @@
     .features-bar {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -262,9 +262,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       padding: 0 4px;
-      font-size: 12px;
+      font-size: 11px;
       color: #d1d5db;
       line-height: 1.4;
     }
@@ -287,10 +287,9 @@
 
     @media (max-width: 380px) {
       .feature {
-        flex-direction: column;
         gap: 4px;
         font-size: 11px;
-        text-align: center;
+        text-align: right;
       }
 
       .feature svg {
@@ -300,11 +299,12 @@
 
       .email-box {
         font-size: 11.5px;
-        padding: 0 8px;
+        padding: 0 12px;
       }
 
       .copy-btn {
         padding: 0 10px;
+        white-space: nowrap;
       }
     }
 
@@ -394,7 +394,7 @@
           <circle cx="17" cy="18" r="2"></circle>
           <circle cx="7" cy="18" r="2"></circle>
         </svg>
-        <span>شحن سريع وموثوق</span>
+        <span>شحن سريع</span>
       </div>
     </div>
 
